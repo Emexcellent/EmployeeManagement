@@ -9,8 +9,7 @@ class Empleado extends Model
 {
     use SoftDeletes;
     protected $table = 'empleados';
-
-    protected $id = 'IDempleado';
+    protected $primaryKey = 'IDempleado';
 
     protected $fillable = [
         'nombre',
