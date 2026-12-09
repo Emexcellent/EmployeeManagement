@@ -1,8 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
+use App\Http\Controllers\EmpleadoController;
 
-Route::get('/', function () {
-    return Inertia::render('Home');
-});
+Route::redirect('/', '/empleados');
+
+Route::resource('empleados', EmpleadoController::class)
+    ->parameters(['empleados'=>'empleado'])
+    ->except(['show']);
+
+
