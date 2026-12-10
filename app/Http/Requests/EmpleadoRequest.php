@@ -26,8 +26,9 @@ class EmpleadoRequest extends FormRequest
                 'nombre' => 'required|string|max:255',
                 'primer_apellido' => 'required|string|max:255',
                 'segundo_apellido' => 'required|string|max:255',
-                'email' => ['required|string|max:255|unique:empleado,email'],
+                'email' => 'required|email|max:255|unique:empleados,email',                
                 'IDcargo' => 'required|integer|exists:cargos,IDcargo',
+                'IDnivel' => 'required|integer|exists:niveles,IDnivel',
                 'fecha_contratacion' => 'required|date_format:Y-m-d',
                 'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             ];
