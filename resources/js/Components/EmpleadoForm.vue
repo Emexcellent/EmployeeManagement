@@ -7,6 +7,8 @@ const props = defineProps({
    niveles: Array, 
 });
 
+
+
 const emit = defineEmits(['submit']);
 
 function enviar () {
@@ -16,28 +18,33 @@ function enviar () {
 
     if(foto) {
         const formatos =[
-            'image/formatos',
+            'image/jpeg',
             'image/png',
             'image/webp'
         ];
 
         if (!formatos.includes(foto.type)){
-            props.form.setError('foto');
+            props.form.setError('foto', 'Formato de imagen no válido.');
             return;
         }
-
-        if (foto.size > 2 * 1024 * 1024) {
+        console.log(foto.size)
+        if (foto.size > 2000000) {
             props.form.setError('foto', 'La imagen no debe superar los 2 MB.');
             return;
         }
+
         
-        emit('submit');
+
+        
     }
+    emit('submit');
 }
 </script>
 
 
 <template>
+
+   
     <form @submit.prevent="enviar">
 
         <div>
@@ -119,7 +126,7 @@ function enviar () {
             <label>Fotografía</label>
 
             <input type="file"
-                accept=".jpg,.jpeg,.png,.webp"
+                accept="image/jpg,image/jpeg,image/png,image/webp"
                 @change="form.foto = $event.target.files[0] || null">
 
             <small>{{ form.errors.foto }}</small>
@@ -135,3 +142,36 @@ function enviar () {
 
     </form>
 </template>
+
+
+ <style scoped>
+        form {
+            @apply w-full;
+        }
+
+        form div {
+            @apply mb-4;
+        }
+
+        label {
+            @apply block text-sm font-medium text-slate-700 mb-1;
+        }
+
+        input, select {
+            @apply w-full border border-slate-300 rounded-lg px-3 py-2;
+            @apply focus:outline-none focus:ring-2 focus:ring-blue-500;
+        }
+
+        small {
+            @apply block text-sm text-red-600 mt-1;
+        }
+
+        button {
+            @apply bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg mr-4;
+            @apply disabled:opacity-50 disabled:cursor-not-allowed;
+        }
+
+        a {
+            @apply text-slate-600 hover:text-slate-900;
+        }
+    </style>

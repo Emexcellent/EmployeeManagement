@@ -24,14 +24,17 @@ function guardar() {
 </script>
 
 <template>
-    <div>
+    <div class="max-w-2x1 mx-auto p-12">
         <h1>Registrar empleado</h1>
 
-        <EmpleadoForm
-            :form="form"
-            :cargos="cargos"
-            :niveles="niveles"
-            @submit="guardar"
-        />
+        <div class="bg-white border rounded-lg shadow-sm p-6">
+            <EmpleadoForm
+                :form="form"
+                :cargos="cargos"
+                :niveles="niveles"
+                @submit="guardar"
+            />
+        </div>
+
     </div>
 </template>

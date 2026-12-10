@@ -12,17 +12,32 @@ use Inertia\Inertia;
 
 class EmpleadoController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-        $empleados = Empleado::with(['cargo','nivel'])
-        ->orderBy('IDempleado','desc')
-        ->get();
+        $filtros = $request->validate([
+            'nombre' => 'nullable|string|max:255',
+            'IDcargo' => 'nullable|integer|exists:cargos,IDcargo',
+        ]);
+
+        $consulta = Empleado::with(['cargo','nivel']);
+
+        if ($request->filled('IDcargo')){
+            $consulta->where('nombre','ILIKE','%'. $filtros['nombre'] . '%');
+        }
+
+        if ($request->filled('IDcargo')){
+            $consulta->where('IDcargo',$filtros['IDcargo']);
+        }
+
+        $empleados = $consulta
+            ->orderBy('IDempleado','desc')
+            ->paginate(10)
+            ->withQueryString();
 
         return Inertia::render('Empleados/Index',[
             'empleados' => $empleados,
+            'cargos' => Cargo::all(),
+            'filtros' => $filtros,
         ]);
     } 
 
@@ -69,14 +84,14 @@ class EmpleadoController extends Controller
         ]);
     }
 
-    public function update(Request $request, Empleado $empleado)
+    public function update(EmpleadoRequest $request, Empleado $empleado)
     {   
         $datos = $request->validated();
         $fotoAnterior = $empleado->foto;
 
         if ($request->hasFile('foto')){
             $datos['foto'] = $request->file('foto')
-            -store('empleados','public');
+            ->store('empleados','public');
 
             abort_if($datos['foto'] === false, 500);
         } else {
