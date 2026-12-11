@@ -132,7 +132,7 @@ function eliminarEmpleado(id) {
                             </td>
 
                             <td class="p-3">
-                                {{ empleado.fecha_contratacion }}
+                                {{ empleado.fecha_contratacion.split('-').reverse().join('/') }}
                             </td>
 
                             <td class="p-3">

@@ -21,7 +21,7 @@ class EmpleadoController extends Controller
 
         $consulta = Empleado::with(['cargo','nivel']);
 
-        if ($request->filled('IDcargo')){
+        if ($request->filled('nombre')){
             $consulta->where('nombre','ILIKE','%'. $filtros['nombre'] . '%');
         }
 

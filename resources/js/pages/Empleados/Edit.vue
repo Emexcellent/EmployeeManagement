@@ -1,6 +1,7 @@
 <script setup>
 import { useForm } from '@inertiajs/vue3';
 import EmpleadoForm from '../../Components/EmpleadoForm.vue';
+import Toast from '../../toast.js';
 
 const props = defineProps({
     empleado: Object,
@@ -21,16 +22,29 @@ const form = useForm({
 });
 
 function actualizar() {
-    form.put(`/empleados/${props.empleado.IDempleado}`, {
-        forceFormData: true
+    form.post(`/empleados/${props.empleado.IDempleado}`, {
+        forceFormData: true,
+
+        onSuccess: () => {
+            Toast.fire({
+                icon: 'success',
+                title: 'Empleado actualizado correctamente'
+            });
+        },
+
+        onError: () => {
+            Toast.fire({
+                icon: 'error',
+                title: 'Error al actualizar empleado'
+            });
+        }
     });
-    console.log(props.empleado);
 }
 </script>
 
 <template>
     <div class="max-w-2xl mx-auto p-6">
-        <h1 class="text-2x1 font-bold mb-1">
+        <h1 class="text-2xl font-bold mb-1">
             Editar empleado
         </h1>
 
