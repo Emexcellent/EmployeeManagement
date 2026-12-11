@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CargoSeeder::class,
             NivelSeeder::class,
+            EmpleadoSeeder::class,
         ]);
     }
 }
